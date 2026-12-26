@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&family=Jost:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/estilo.css?v=d4b9d5a8">
 </head>
 <body>
 <a class="pular" href="#sobre">Pular para o conteúdo</a>
@@ -122,9 +122,15 @@
   </section>
 </main>
 
-<script src="js/lenis.min.js"></script>
-<script src="js/projetos.js"></script>
-<script src="js/conteudo.js"></script>
-<script src="js/principal.js"></script>
+<!-- PORTFÓLIO: abre pelo botão da roleta e mostra todos os projetos de js/projetos.js -->
+<dialog class="portfolio" id="portfolio" aria-labelledby="portfolio-titulo" data-lenis-prevent>
+  <div class="portfolio__topo"><h2 id="portfolio-titulo">Portfólio</h2><button class="btn portfolio__fechar" type="button">Fechar</button></div>
+  <ul class="portfolio__lista"></ul>
+</dialog>
+
+<script src="js/lenis.min.js?v=d6725520"></script>
+<script src="js/projetos.js?v=f13aa4ff"></script>
+<script src="js/conteudo.js?v=6e374269"></script>
+<script src="js/principal.js?v=2dc5e3b0"></script>
 </body>
 </html>
