@@ -2,7 +2,7 @@
   const raiz = document.documentElement, $ = (s) => document.querySelector(s);
   const topo = $('#topo'), menu = $('#menu'), abrir = $('#abrir'), hero = $('.hero'), heroTexto = $('.hero__texto'), roda = $('.roda'), palco = $('.palco'), fundo = $('.palco__fundo'),
     cena = $('.cena'), aro = $('.aro'), cards = $('.cards'), miolo = $('.miolo'), sombra = $('.sombra'), sobre = $('.sobre');
-  const T = PROJETOS.length, N = Math.min(4, T), REPETE = 4; // N = projetos com legenda; REPETE = cards antes e depois, para a meia roda nunca ficar vazia
+  const T = PROJETOS.length, N = Math.min(4, T), REPETE = 6; // N = projetos com legenda; REPETE = cards antes e depois, para a meia roda nunca ficar vazia
   const anima = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const limite = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const entre = (a, b, t) => a + (b - a) * t;
@@ -14,7 +14,7 @@
     const c = el('div', { className: 'card' });
     c.dataset.i = i; c.style.backgroundColor = p.tom;
     if (p.foto) c.append(el('img', { src: p.foto, alt: '', decoding: 'async' }));
-    else c.innerHTML = `<svg viewBox="0 ${p.corte ?? 120} 300 225" preserveAspectRatio="xMidYMid slice">${p.desenho}</svg>`; // desenhos fixos do próprio site
+    else c.innerHTML = `<svg viewBox="0 ${p.corte ?? 128} 300 200" preserveAspectRatio="xMidYMid slice">${p.desenho}</svg>`; // desenhos fixos do próprio site
     return c;
   };
   cards.setAttribute('aria-hidden', 'true');
@@ -92,7 +92,7 @@
     const cab = topo.offsetHeight;
     espia = parseFloat(getComputedStyle(raiz).getPropertyValue('--espia')) / 100;
     const cel = W < 860;
-    ch = cel ? Math.min(H * 0.3, W * 0.56) : Math.min(H * 0.31, W * 0.24); cw = ch * 4 / 3; // cards horizontais
+    ch = cel ? Math.min(H * 0.3, W * 0.54) : Math.min(H * 0.31, W * 0.24); cw = ch * 1.5; // cards horizontais
     alto = cab + H * (cel ? 0.06 : 0.035);               // topo do card que está no centro
     R = Math.min(H - alto - ch / 2, W * 1.5);               // até a borda de baixo da tela: só metade da roda aparece
     passo = 2 * Math.atan((cw * 0.54) / (R - ch / 2)) * (180 / Math.PI); // cantos de dentro sem encostar
@@ -118,20 +118,20 @@
     const y = Math.max(0, scrollY), ry = rodaY - y;
     const chega = limite(1 - ry / (H * (1 - espia)));        // 0 = espiando na hero, 1 = tela cheia
     const p = limite(-ry / giro) * (N - 1);                  // projeto no centro
-    const base = Math.floor(p), pos = base + entre(p - base, suave(p - base), 0.65); // descansa um pouco em cada card
+    const base = Math.floor(p), pos = base + entre(p - base, suave(p - base), 0.3); // giro contínuo, só um pouco mais lento em cada card
     const cobre = limite(1 - (sobreY - y) / H);              // Sobre subindo por cima
 
     const s = suave(chega), sobeRoda = entre(-(alto + H * 0.045), 0, s), extra = entre(-2, 0, s); // a roda gira enquanto sobe
     const cx = W / 2, cy = alto + ch / 2 + R + sobeRoda, atual = pos + extra;
     lista.forEach((c) => {
-      const a = (Number(c.dataset.i) - atual) * passo, rad = (a * Math.PI) / 180, vis = Math.abs(a) < 96;
+      const a = (Number(c.dataset.i) - atual) * passo, rad = (a * Math.PI) / 180, vis = Math.abs(a) < 140; // só some bem abaixo da tela
       c.style.visibility = vis ? 'visible' : 'hidden';
       if (vis) c.style.transform = `translate3d(${(cx + Math.sin(rad) * R - cw / 2).toFixed(2)}px,${(cy - Math.cos(rad) * R - ch / 2).toFixed(2)}px,0) rotate(${a.toFixed(3)}deg)`;
     });
     const r = aro.offsetWidth / 2;
     aro.style.transform = `translate3d(${cx - r}px,${cy - r}px,0) rotate(${(-atual * passo).toFixed(3)}deg)`;
     textos.forEach((t, i) => {
-      const d = i - pos, o = limite(1.35 - Math.abs(d) * 2.9) * limite((chega - 0.72) / 0.28);
+      const d = i - pos, o = limite(1.42 - Math.abs(d) * 2.75) * limite((chega - 0.72) / 0.28);
       t.style.opacity = o; t.style.visibility = o ? 'visible' : 'hidden';
       [...t.children].forEach((l, k) => { l.style.transform = `translate3d(0,${(d * (40 + k * 45)).toFixed(1)}px,0)`; }); // as linhas chegam uma depois da outra
     });
