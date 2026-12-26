@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo 2, arquitetura</title>
+<meta name="description" content="Modelo de site para escritórios de arquitetura, com conteúdo de demonstração.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7d3527">
+<link rel="icon" href="assets/icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#sobre">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="topo__dentro">
+    <a class="logo" href="#inicio">Seu Escritório<small>Arquitetura</small></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#inicio">Home</a><a href="#projetos">Portfólio</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="topo__cta" href="#contato">Entre em contato</a>
+    <button class="abrir" id="abrir" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. HERO: trocar assets/hero.svg pela foto (1920 × 1080 ou maior) -->
+  <section class="hero" id="inicio">
+    <img class="hero__foto" src="assets/hero.svg" alt="" fetchpriority="high">
+    <div class="hero__texto">
+      <h1>Seu Escritório</h1>
+      <p>Arquitetura, estética e funcionalidade</p>
+      <div class="acoes"><a class="btn" href="#contato">Conte sobre seu projeto</a><a class="btn btn--vazado" href="#projetos">Ver portfólio</a></div>
+    </div>
+  </section>
+
+  <!-- 2. ROLETA: os cards e os textos saem da lista em js/projetos.js -->
+  <section class="roda" id="projetos" aria-label="Projetos">
+    <div class="palco">
+      <div class="palco__fundo"></div>
+      <div class="cena">
+        <div class="aro" aria-hidden="true"></div>
+        <div class="cards"></div>
+        <div class="miolo"></div>
+      </div>
+      <div class="sombra"></div>
+    </div>
+  </section>
+
+  <!-- 3. SOBRE: sobe por cima da roleta -->
+  <section class="sobre" id="sobre">
+    <div class="sobre__dentro">
+      <div class="sobre__texto">
+        <h2>Antes do traço, a gente escuta quem vai viver ali</h2>
+        <p>Este é o espaço para contar a história do escritório: quem está à frente, como começou e o que não muda de um projeto para outro.</p>
+        <p>Do primeiro encontro à obra pronta, cada decisão parte da rotina de quem vai usar o espaço, do terreno e da luz que ele recebe.</p>
+        <a class="btn" id="contato" href="#contato">Conte sobre seu projeto</a>
+        <p class="nota">Textos e desenhos de demonstração.</p>
+      </div>
+      <!-- trocar por uma foto vertical (1200 × 1500) -->
+      <figure class="sobre__foto"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Desenho de demonstração: mesa de trabalho com luminária e maquete"><path fill="#c9c5be" d="M0 0h300v400H0z"/><path fill="#dedad3" d="M36 0h150l70 250H-20z" opacity=".8"/><path fill="#b3aea6" d="M0 292h300v108H0z"/><path fill="#7d3527" d="M22 270h256v14H22z"/><path fill="#5c2519" d="M22 284h256v6H22zM40 290h9v110h-9zM251 290h9v110h-9z"/><path fill="#efece6" d="M150 214h92v56h-92z"/><path fill="#a8a29a" d="M208 214h34v56h-34z"/><path fill="#fffdf9" d="M142 206h108v9H142z"/><path fill="#6b655f" d="M162 230h16v40h-16zM186 230h14v18h-14z"/><path fill="none" stroke="#2a2725" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M66 268 54 186l58-66"/><path fill="#2a2725" d="m98 106 34 20-26 26c-14-8-18-30-8-46zM46 264h40v6H46z"/><path fill="#fffdf9" d="m84 262 40-5 3 10-42 4z"/></svg></figure>
+    </div>
+  </section>
+</main>
+
+<script src="js/lenis.min.js"></script>
+<script src="js/projetos.js"></script>
+<script src="js/principal.js"></script>
+</body>
+</html>

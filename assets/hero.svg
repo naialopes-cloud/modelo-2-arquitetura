@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38404b"/><stop offset=".45" stop-color="#7b7f86"/><stop offset=".72" stop-color="#d0a893"/></linearGradient>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cfa2"/><stop offset="1" stop-color="#d99a6c"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d7f7c"/><stop offset="1" stop-color="#3c434c"/></linearGradient>
+</defs>
+<path fill="url(#c)" d="M0 0h1600v900H0z"/>
+<path fill="#8b7f80" d="M0 560c180-70 330-60 520-20s360-80 560-60 360 60 520 20v160H0z"/>
+<path fill="#5e5a5e" d="M0 620c220-40 420-20 640-10s560-50 960-20v120H0z"/>
+<path fill="#b9b4ae" d="M610 300h760v150H610z"/><path fill="#8e8a87" d="M1230 300h140v150h-140z"/>
+<path fill="#d8d3cc" d="M580 284h820v20H580z"/>
+<path fill="url(#v)" d="M690 330h300v104H690z"/><path fill="#4b4543" d="M763 330h5v104h-5zM838 330h5v104h-5zM913 330h5v104h-5zM690 378h300v3H690z"/>
+<path fill="url(#v)" d="M1060 330h110v104h-110z"/><path fill="#4b4543" d="M1112 330h5v104h-5z"/>
+<path fill="#d8d3cc" d="M330 446h1130v22H330z"/><path fill="#6f6a69" d="M330 468h1130v10H330z"/>
+<path fill="#a59f9a" d="M420 478h220v172H420z"/><path fill="#77716f" d="M640 478h40v172h-40z"/>
+<path fill="url(#v)" d="M680 478h560v172H680z"/><path fill="#4b4543" d="M772 478h6v172h-6zM866 478h6v172h-6zM960 478h6v172h-6zM1054 478h6v172h-6zM1148 478h6v172h-6z"/>
+<path fill="#5b4a43" opacity=".55" d="M720 610h110v40H720zM900 590h34v60h-34zM1000 616h130v34h-130z"/>
+<path fill="#8a8481" d="M1240 478h150v172h-150z"/><path fill="#c9c3bd" d="M1430 478h16v172h-16zM350 478h16v172h-16z"/>
+<path fill="#c2bbb3" d="M240 650h1290v18H240z"/><path fill="#8d8682" d="M240 668h1290v12H240z"/>
+<path fill="url(#a)" d="M0 680h1600v220H0z"/>
+<path fill="#e6b588" opacity=".38" d="M690 690h540l60 44H650zM660 748h600l30 26H640zM700 792h520l20 16H690z"/>
+<path fill="#2f2c2f" d="M205 652c-5-90 4-170 12-240l9 2c-6 80-10 160-6 238z"/>
+<path fill="#3a3a3d" d="M110 400c-18-70 38-140 104-138s122 60 104 130c-10 46-60 62-104 60s-92-8-104-52z"/><path fill="#4d4c4e" d="M150 356c0-50 40-80 78-78s72 34 64 72-46 46-76 44-62-6-66-38z"/>
+<path fill="#2b2b2f" d="M0 900V760c40-10 60 20 90 60s60 60 80 80zM1600 900V730c-50 4-80 40-100 80s-50 70-70 90z"/>
+</svg>
