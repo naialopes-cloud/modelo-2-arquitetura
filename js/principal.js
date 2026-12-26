@@ -22,6 +22,42 @@
   PROJETOS.forEach((p) => miolo.append(el('article', {}, el('p', { textContent: p.tipo }), el('h2', { textContent: p.nome }))));
   const lista = [...cards.children], textos = [...miolo.children];
 
+  /* ---------- serviços, depoimentos e contato (textos em js/conteudo.js) ---------- */
+  const fundos = $('.servicos__fundos'), itens = $('.servicos__lista');
+  SERVICOS.forEach((s) => {
+    const p = PROJETOS[s.projeto] || PROJETOS[0], foto = s.foto || p.foto;
+    if (foto) fundos.append(el('img', { src: foto, alt: '', loading: 'lazy' }));
+    else fundos.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">${p.desenho}</svg>`);
+    itens.append(el('li', {}, el('h3', { textContent: s.nome }), el('p', { textContent: s.texto })));
+  });
+  const linhas = [...itens.children];
+  const ativar = (i) => { linhas.forEach((l, k) => l.classList.toggle('ativo', k === i)); [...fundos.children].forEach((f, k) => f.classList.toggle('ativo', k === i)); };
+  ativar(0);
+  const comMouse = matchMedia('(hover: hover)').matches;
+  linhas.forEach((l, i) => l.addEventListener(comMouse ? 'mouseenter' : 'click', () => ativar(i)));
+
+  const previa = new URLSearchParams(location.search).get('previa') === 'depoimentos'; // ?previa=depoimentos mostra o visual, sem dado real
+  const falas = DEPOIMENTOS.length ? DEPOIMENTOS : previa ? [1, 2, 3].map((n) => ({ texto: 'Aqui entra a frase real de um cliente, com autorização para publicar.', nome: 'Nome do cliente ' + n, projeto: 'Projeto' })) : [];
+  if (falas.length) {
+    $('#depoimentos').hidden = false;
+    falas.forEach((d) => $('.depoimentos__lista').append(el('blockquote', {}, d.texto, el('cite', { textContent: d.nome + (d.projeto ? ', ' + d.projeto : '') }))));
+  }
+
+  const vias = [];
+  if (CONTATO.whatsapp) vias.push(['Conversar no WhatsApp', `https://wa.me/${CONTATO.whatsapp}?text=${encodeURIComponent(CONTATO.mensagem)}`]);
+  if (CONTATO.instagram) vias.push(['Instagram', `https://www.instagram.com/${CONTATO.instagram}/`]);
+  if (CONTATO.email) vias.push(['Email', 'mailto:' + CONTATO.email]);
+  vias.forEach(([t, u], i) => {
+    const novo = (c) => el('a', { className: c, href: u, textContent: t, target: '_blank', rel: 'noopener' });
+    $('.contato__acoes').append(novo(i ? 'btn btn--vazado' : 'btn')); $('.rodape nav').append(novo(''));
+  });
+  if (!vias.length) {
+    const b = el('button', { className: 'btn', type: 'button', textContent: 'Começar a conversa' });
+    b.onclick = () => { $('.contato__aviso').textContent = 'Aqui abre o WhatsApp ou o Instagram do escritório.'; };
+    b.style.cursor = 'pointer'; $('.contato__acoes').append(b);
+  }
+  if (CONTATO.cidade) $('.rodape span').textContent += ', ' + CONTATO.cidade;
+
   /* ---------- menu do celular ---------- */
   const fecharMenu = () => { menu.classList.remove('aberto'); topo.classList.remove('com-menu'); abrir.setAttribute('aria-expanded', 'false'); abrir.setAttribute('aria-label', 'Abrir menu'); };
   abrir.addEventListener('click', () => {
@@ -33,10 +69,12 @@
   /* ---------- rolagem suave ---------- */
   if (anima) raiz.classList.add('anima');
   const lenis = anima && window.Lenis ? new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, autoRaf: true }) : null;
-  const irPara = (y) => (lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: anima ? 'smooth' : 'auto' }));
+  const irPara = (y) => (lenis ? lenis.scrollTo(y, { duration: Math.min(3, 1.4 + Math.abs(y - scrollY) / 9000) }) : scrollTo({ top: y, behavior: anima ? 'smooth' : 'auto' }));
 
   /* ---------- medidas ---------- */
-  let H = 0, W = 0, R = 0, passo = 0, cw = 0, ch = 0, alto = 0, giro = 0, espia = 0.22, rodaY = 0, sobreY = 0;
+  let H = 0, W = 0, R = 0, passo = 0, cw = 0, ch = 0, alto = 0, giro = 0, espia = 0.22, rodaY = 0, sobreY = 0, destY = 0, procY = 0, procAlt = 0, contY = 0;
+  const destaque = $('.destaque'), destFoto = $('.destaque__foto'), destTitulo = $('.destaque__titulo'), destDados = $('.destaque__dados'), processo = $('.processo'), etapas = [...document.querySelectorAll('.processo li')],
+    tracos = [0, 1, 2, 3].map((i) => [...document.querySelectorAll('.planta .t' + i)]), contato = $('.contato'), arco = $('.contato__arco'), secoes = [...document.querySelectorAll('[data-topo]')];
   const absoluto = (e) => e.getBoundingClientRect().top + scrollY;
   function medir() {
     if (!anima) return;
@@ -56,7 +94,7 @@
     aro.innerHTML = `<svg viewBox="0 0 ${2 * r} ${2 * r}"><circle cx="${r}" cy="${r}" r="${r - 6}" pathLength="360"/></svg>`;
     miolo.style.width = Math.min(r * 1.45, W * 0.86, 640) + 'px';
     miolo.style.top = alto + ch + (R - ch / 2) * 0.36 + 'px';
-    rodaY = absoluto(roda); sobreY = absoluto(sobre);
+    rodaY = absoluto(roda); sobreY = absoluto(sobre); destY = absoluto(destaque); procY = absoluto(processo); procAlt = processo.offsetHeight; contY = absoluto(contato);
     desenhar();
   }
 
@@ -88,14 +126,35 @@
 
     hero.style.visibility = chega >= 1 ? 'hidden' : 'visible';
     heroTexto.style.opacity = limite(1 - chega * 1.9); heroTexto.style.transform = `translate3d(0,${(-chega * 90).toFixed(1)}px,0)`;
-    cabecalho(y, chega);
+    /* destaque: a moldura cresce até a tela toda */
+    const g = suave(limite((y - destY) / (H * 0.95)));
+    if (y > destY - H * 1.2 && y < destY + H * 3) {
+      const cel = W < 860, lado = entre(cel ? 20 : W * 0.26, 0, g), cima = entre(cel ? H * 0.28 : H * 0.33, 0, g), baixo = entre(H * 0.08, 0, g);
+      destFoto.style.clipPath = g < 1 ? `inset(${cima.toFixed(1)}px ${lado.toFixed(1)}px ${baixo.toFixed(1)}px round ${entre(14, 0, g).toFixed(1)}px)` : 'none';
+      destTitulo.style.opacity = limite(1 - g * 2.6);
+      const m = limite((g - 0.8) / 0.2); destDados.style.opacity = m; destDados.style.visibility = m ? 'visible' : 'hidden';
+    }
+    /* como funciona: cada etapa desenha uma parte da planta */
+    const q = limite((y - procY + H * 0.35) / (procAlt - H * 0.9)) * 4, etapa = Math.min(3, Math.floor(q));
+    etapas.forEach((l, i) => l.classList.toggle('ativo', i === etapa));
+    tracos.forEach((gs, i) => gs.forEach((t) => t.style.setProperty('--d', (1 - limite((q - i) * 1.35)).toFixed(4))));
+    /* contato: o aro gira de leve */
+    if (y > contY - H * 1.2) arco.style.setProperty('--g', ((y - contY) / H * 14).toFixed(2) + 'deg');
+    /* sem mouse, o serviço ativo é o que está mais perto do meio da tela */
+    if (!comMouse) { let melhor = -1, dist = H * 0.5; linhas.forEach((l, i) => { const c = l.getBoundingClientRect(), d = Math.abs(c.top + c.height / 2 - H * 0.5); if (d < dist) { dist = d; melhor = i; } }); if (melhor >= 0) ativar(melhor); }
+
+    cabecalho(y, chega, g);
   }
   const links = [...menu.children];
   let marcado = '';
-  function cabecalho(y, chega) {
-    const meio = topo.offsetHeight / 2, noSobre = sobreY - y < meio;
-    topo.classList.toggle('claro', noSobre); topo.classList.toggle('sobre-roda', !noSobre && chega > 0.96);
-    const aqui = noSobre ? '#sobre' : chega > 0.6 ? '#projetos' : '#inicio';
+  function cabecalho(y, chega, g = 0) {
+    const meio = topo.offsetHeight / 2;
+    let s = null; for (const x of secoes) if (!x.hidden && x.getBoundingClientRect().top < meio) s = x;
+    let tema = s ? s.dataset.topo : chega > 0.96 ? 'roda' : '';
+    if (s === destaque && g > 0.75) tema = '';                // foto em tela cheia: volta o degradê
+    if (tema) topo.dataset.tema = tema; else delete topo.dataset.tema;
+    topo.classList.toggle('claro', tema === 'papel' || tema === 'concreto');
+    const id = s ? '#' + s.id : '', aqui = !s ? (chega > 0.6 ? '#projetos' : '#inicio') : ['#sobre', '#contato'].includes(id) ? id : ['#servicos', '#destaque', '#processo'].includes(id) ? '#servicos' : '';
     if (aqui !== marcado) { marcado = aqui; links.forEach((a) => (a.hash === aqui ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); }
   }
 
@@ -105,9 +164,8 @@
     if (a) {
       const alvo = document.querySelector(a.hash); if (!alvo) return;
       e.preventDefault(); fecharMenu();
-      const y = a.hash === '#inicio' ? 0 : a.hash === '#contato' ? absoluto(alvo) - innerHeight * 0.6 : absoluto(alvo);
-      irPara(Math.max(a.hash === '#contato' ? absoluto(sobre) : 0, y));
-      if (a.hash !== '#contato') { alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); }
+      irPara(a.hash === '#inicio' ? 0 : absoluto(alvo));
+      alvo.tabIndex = -1; alvo.focus({ preventScroll: true });
       return;
     }
     const c = e.target.closest('.anima .card');              // clicar num card do lado traz ele para o centro
@@ -119,9 +177,11 @@
     addEventListener('scroll', () => { pedido ||= requestAnimationFrame(() => { pedido = 0; desenhar(); }); }, { passive: true });
     let larg = 0, altura = 0;
     new ResizeObserver(() => { if (palco.offsetHeight !== altura || raiz.clientWidth !== larg) { altura = palco.offsetHeight; larg = raiz.clientWidth; medir(); medir(); } }).observe(palco);
+    let total = 0; new ResizeObserver(() => { const t = document.body.offsetHeight; if (t !== total) { total = t; medir(); } }).observe(document.body);
     addEventListener('load', medir); document.fonts?.ready.then(medir);
   } else {
-    const claro = () => topo.classList.toggle('claro', sobre.getBoundingClientRect().top < 40);
+    etapas.forEach((l) => l.classList.add('ativo'));
+    const claro = () => cabecalho(scrollY, roda.getBoundingClientRect().top < 40 ? 1 : 0);
     addEventListener('scroll', claro, { passive: true }); claro();
   }
 })();
