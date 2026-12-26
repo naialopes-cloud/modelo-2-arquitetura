@@ -83,17 +83,14 @@
     </div>
   </section>
 
-  <!-- 6. COMO FUNCIONA: a planta se desenha com a rolagem -->
+  <!-- 6. COMO FUNCIONA: a bolinha desce com a rolagem, deixa a linha para trás e os textos aparecem -->
   <section class="processo" id="processo" data-topo="concreto">
     <div class="processo__palco"><div class="faixa">
-      <div><h2>Da primeira conversa à obra pronta</h2>
-        <ol><li><h3>Conversa</h3><div><p>Você conta como vive, o que precisa e quanto pretende investir. A gente visita o terreno ou o imóvel.</p></div></li><li><h3>Estudo</h3><div><p>As primeiras plantas mostram como os ambientes se organizam. Aqui ainda é fácil mudar de ideia.</p></div></li><li><h3>Projeto</h3><div><p>Portas, janelas, medidas e materiais definidos, com os desenhos que a obra vai seguir.</p></div></li><li><h3>Obra</h3><div><p>Visitas e ajustes até a casa ficar pronta para receber a mobília e a vida de quem vai morar.</p></div></li></ol></div>
-      <div class="planta"><svg viewBox="0 0 600 520" role="img" aria-label="Planta de uma casa que se completa a cada etapa">
-<g class="t t3 cheio"><path style="--c:#c99a86" d="M90 90h210v160H90z"/><path style="--c:#b9c2ae" d="M300 260h210v170H300z"/><path style="--c:#e6cfa9" d="M90 250h210v180H90z"/><path style="--c:#c4cfd1" d="M300 90h210v170H300z"/></g>
-<g class="t t0 fino"><path pathLength="1" d="M30 40h540v440H30z" class="tr"/><path pathLength="1" d="M548 78V52m-8 10 8-10 8 10"/><path pathLength="1" d="M30 452c120-26 200 20 320 4s150-30 220-16"/><path pathLength="1" d="M58 66a24 24 0 1 0 .1 0M543 404a18 18 0 1 0 .1 0"/></g>
-<g class="t t1 grosso"><path pathLength="1" d="M90 90h420v340H90z"/><path pathLength="1" d="M300 90v170h210"/><path pathLength="1" d="M90 250h140"/><path pathLength="1" d="M300 330v100"/></g>
-<g class="t t2 medio"><path pathLength="1" d="M230 250a58 58 0 0 1 58-58"/><path pathLength="1" d="M300 330a60 60 0 0 1 60-60"/><path pathLength="1" d="M130 84h110M130 96h110M360 84h110M360 96h110"/><path pathLength="1" d="M504 300v90M516 300v90M130 424h110M130 436h110"/><path pathLength="1" d="M90 506h420M90 498v16M300 498v16M510 498v16"/></g>
-<g class="t t3 fino"><path pathLength="1" d="M112 112h84v70h-84zM112 130h84"/><path pathLength="1" d="M340 130h64v96h-64zM340 152h64M424 112h66v36h-66z"/><path pathLength="1" d="M116 286h40v104h-40zM184 306h56v66h-56z"/><path pathLength="1" d="M420 352a34 34 0 1 0 .1 0M372 376h18v20h-18zM450 376h18v20h-18z"/></g></svg></div>
+      <h2>Da primeira conversa à obra pronta</h2>
+      <div class="passos">
+        <div class="trilho" aria-hidden="true"><i class="linha"></i><i class="bolinha"></i></div>
+        <ol><li><h3>Conversa</h3><div><p>Você conta como vive, o que precisa e quanto pretende investir. A gente visita o terreno ou o imóvel.</p></div></li><li><h3>Estudo</h3><div><p>As primeiras plantas mostram como os ambientes se organizam. Aqui ainda é fácil mudar de ideia.</p></div></li><li><h3>Projeto</h3><div><p>Portas, janelas, medidas e materiais definidos, com os desenhos que a obra vai seguir.</p></div></li><li><h3>Obra</h3><div><p>Visitas e ajustes até a casa ficar pronta para receber a mobília e a vida de quem vai morar.</p></div></li></ol>
+      </div>
     </div></div>
   </section>
 
@@ -114,9 +111,14 @@
 
   <!-- 9. CONTATO e rodapé -->
   <section class="contato" id="contato" data-topo="marca">
-    <div class="contato__arco" aria-hidden="true"><svg viewBox="0 0 1000 500"><circle cx="500" cy="500" r="490" pathLength="360"/></svg></div>
     <div class="contato__texto"><h2>Vamos conversar sobre o seu projeto?</h2><p>Conte o que você quer construir ou mudar. A primeira conversa serve para entender se a gente combina.</p><div class="contato__acoes"></div><p class="contato__aviso" role="status"></p></div>
-    <footer class="rodape"><span>Seu Escritório</span><nav aria-label="Rodapé"></nav><span class="nota">Textos e desenhos de demonstração.</span></footer>
+    <footer class="rodape">
+      <div class="rodape__dentro">
+        <div class="rodape__marca"><strong>Seu Escritório</strong><p>Arquitetura, estética e funcionalidade</p></div>
+        <div class="rodape__colunas"></div>
+      </div>
+      <div class="rodape__fim"><span>© <span class="ano"></span> Seu Escritório</span><span class="nota">Textos e desenhos de demonstração.</span><a href="#inicio">Voltar ao início</a></div>
+    </footer>
   </section>
 </main>
 

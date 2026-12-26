@@ -2,7 +2,7 @@
   const raiz = document.documentElement, $ = (s) => document.querySelector(s);
   const topo = $('#topo'), menu = $('#menu'), abrir = $('#abrir'), hero = $('.hero'), heroTexto = $('.hero__texto'), roda = $('.roda'), palco = $('.palco'), fundo = $('.palco__fundo'),
     cena = $('.cena'), aro = $('.aro'), cards = $('.cards'), miolo = $('.miolo'), sombra = $('.sombra'), sobre = $('.sobre');
-  const N = PROJETOS.length, REPETE = 5; // cards repetidos antes do primeiro e depois do último, para a meia roda nunca ficar vazia
+  const T = PROJETOS.length, N = Math.min(4, T), REPETE = 4; // N = projetos com legenda; REPETE = cards antes e depois, para a meia roda nunca ficar vazia
   const anima = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const limite = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const entre = (a, b, t) => a + (b - a) * t;
@@ -14,12 +14,12 @@
     const c = el('div', { className: 'card' });
     c.dataset.i = i; c.style.backgroundColor = p.tom;
     if (p.foto) c.append(el('img', { src: p.foto, alt: '', decoding: 'async' }));
-    else c.innerHTML = `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">${p.desenho}</svg>`; // desenhos fixos do próprio site
+    else c.innerHTML = `<svg viewBox="0 ${p.corte ?? 120} 300 225" preserveAspectRatio="xMidYMid slice">${p.desenho}</svg>`; // desenhos fixos do próprio site
     return c;
   };
   cards.setAttribute('aria-hidden', 'true');
-  for (let i = anima ? -REPETE : 0; i < N + (anima ? REPETE : 0); i++) cards.append(novoCard(PROJETOS[((i % N) + N) % N], i));
-  PROJETOS.forEach((p) => miolo.append(el('article', {}, el('p', { textContent: p.tipo }), el('h2', { textContent: p.nome }))));
+  for (let i = anima ? -REPETE : 0; i < N + (anima ? REPETE : 0); i++) cards.append(novoCard(PROJETOS[((i % T) + T) % T], i));
+  PROJETOS.slice(0, N).forEach((p) => miolo.append(el('article', {}, el('p', { textContent: p.tipo }), el('h2', { textContent: p.nome }), el('p', { className: 'legenda', textContent: p.texto || '' }))));
   const lista = [...cards.children], textos = [...miolo.children];
 
   /* ---------- serviços, depoimentos e contato (textos em js/conteudo.js) ---------- */
@@ -49,14 +49,24 @@
   if (CONTATO.email) vias.push(['Email', 'mailto:' + CONTATO.email]);
   vias.forEach(([t, u], i) => {
     const novo = (c) => el('a', { className: c, href: u, textContent: t, target: '_blank', rel: 'noopener' });
-    $('.contato__acoes').append(novo(i ? 'btn btn--vazado' : 'btn')); $('.rodape nav').append(novo(''));
+    $('.contato__acoes').append(novo(i ? 'btn btn--vazado' : 'btn'));
   });
   if (!vias.length) {
     const b = el('button', { className: 'btn', type: 'button', textContent: 'Começar a conversa' });
     b.onclick = () => { $('.contato__aviso').textContent = 'Aqui abre o WhatsApp ou o Instagram do escritório.'; };
     b.style.cursor = 'pointer'; $('.contato__acoes').append(b);
   }
-  if (CONTATO.cidade) $('.rodape span').textContent += ', ' + CONTATO.cidade;
+
+  /* rodapé: cada item é [texto, link]; vazio não aparece, a não ser na demonstração */
+  const C = CONTATO, item = (valor, texto, link, exemplo) => (valor ? [texto, link] : C.demonstracao && exemplo ? [exemplo] : null);
+  [['Contato', [item(C.whatsapp, 'WhatsApp', `https://wa.me/${C.whatsapp}`, 'WhatsApp do escritório'), item(C.telefone, C.telefone, 'tel:' + C.telefone.replace(/[^+\d]/g, ''), 'Telefone'), item(C.email, C.email, 'mailto:' + C.email, 'Email')]],
+    ['Redes sociais', [item(C.instagram, 'Instagram', `https://www.instagram.com/${C.instagram}/`, 'Instagram'), item(C.facebook, 'Facebook', C.facebook, 'Facebook'), item(C.linkedin, 'LinkedIn', C.linkedin, 'LinkedIn'), item(C.pinterest, 'Pinterest', C.pinterest, 'Pinterest')]],
+    ['Endereço', [item(C.endereco, C.endereco, 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.endereco), 'Rua, número, bairro e cidade'), item(C.horario, C.horario, '', 'Horário de atendimento'), item(C.registro, C.registro, '', 'Registro profissional')]],
+  ].forEach(([titulo, itens]) => {
+    const ha = itens.filter(Boolean); if (!ha.length) return;
+    $('.rodape__colunas').append(el('div', {}, el('h3', { textContent: titulo }), el('ul', {}, ...ha.map(([t, u]) => el('li', {}, u ? Object.assign(el('a', { href: u, textContent: t }), u.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}) : t)))));
+  });
+  $('.ano').textContent = new Date().getFullYear();
 
   /* ---------- menu do celular ---------- */
   const fecharMenu = () => { menu.classList.remove('aberto'); topo.classList.remove('com-menu'); abrir.setAttribute('aria-expanded', 'false'); abrir.setAttribute('aria-label', 'Abrir menu'); };
@@ -72,9 +82,9 @@
   const irPara = (y) => (lenis ? lenis.scrollTo(y, { duration: Math.min(3, 1.4 + Math.abs(y - scrollY) / 9000) }) : scrollTo({ top: y, behavior: anima ? 'smooth' : 'auto' }));
 
   /* ---------- medidas ---------- */
-  let H = 0, W = 0, R = 0, passo = 0, cw = 0, ch = 0, alto = 0, giro = 0, espia = 0.22, rodaY = 0, sobreY = 0, destY = 0, procY = 0, procAlt = 0, contY = 0;
+  let H = 0, W = 0, R = 0, passo = 0, cw = 0, ch = 0, alto = 0, giro = 0, espia = 0.22, rodaY = 0, sobreY = 0, destY = 0, procY = 0, procAlt = 0, linhaDe = 0, linhaAte = 0, pontos = [];
   const destaque = $('.destaque'), destFoto = $('.destaque__foto'), destTitulo = $('.destaque__titulo'), destDados = $('.destaque__dados'), processo = $('.processo'), etapas = [...document.querySelectorAll('.processo li')],
-    tracos = [0, 1, 2, 3].map((i) => [...document.querySelectorAll('.planta .t' + i)]), contato = $('.contato'), arco = $('.contato__arco'), secoes = [...document.querySelectorAll('[data-topo]')];
+    passos = $('.passos'), trilho = $('.trilho'), secoes = [...document.querySelectorAll('[data-topo]')];
   const absoluto = (e) => e.getBoundingClientRect().top + scrollY;
   function medir() {
     if (!anima) return;
@@ -82,19 +92,24 @@
     const cab = topo.offsetHeight;
     espia = parseFloat(getComputedStyle(raiz).getPropertyValue('--espia')) / 100;
     const cel = W < 860;
-    ch = cel ? Math.min(H * 0.33, W * 0.68) : Math.min(H * 0.34, W * 0.3); cw = ch * 0.75;
+    ch = cel ? Math.min(H * 0.3, W * 0.56) : Math.min(H * 0.31, W * 0.24); cw = ch * 4 / 3; // cards horizontais
     alto = cab + H * (cel ? 0.06 : 0.035);               // topo do card que está no centro
     R = Math.min(H - alto - ch / 2, W * 1.5);               // até a borda de baixo da tela: só metade da roda aparece
     passo = 2 * Math.atan((cw * 0.54) / (R - ch / 2)) * (180 / Math.PI); // cantos de dentro sem encostar
-    giro = Math.round(N * Math.max(260, H * 0.42));
+    giro = Math.round(N * Math.max(360, H * 0.62));
     raiz.style.setProperty('--giro', giro + 'px');
     for (const c of lista) { c.style.width = cw + 'px'; c.style.height = ch + 'px'; }
     const r = R - ch / 2 - Math.max(14, ch * 0.07);          // disco de dentro
     Object.assign(aro.style, { width: 2 * r + 'px', height: 2 * r + 'px' });
     aro.innerHTML = `<svg viewBox="0 0 ${2 * r} ${2 * r}"><circle cx="${r}" cy="${r}" r="${r - 6}" pathLength="360"/></svg>`;
     miolo.style.width = Math.min(r * 1.45, W * 0.86, 640) + 'px';
-    miolo.style.top = alto + ch + (R - ch / 2) * 0.36 + 'px';
-    rodaY = absoluto(roda); sobreY = absoluto(sobre); destY = absoluto(destaque); procY = absoluto(processo); procAlt = processo.offsetHeight; contY = absoluto(contato);
+    miolo.style.top = alto + ch + (R - ch / 2) * (cel ? 0.3 : 0.25) + 'px';
+    rodaY = absoluto(roda); sobreY = absoluto(sobre); destY = absoluto(destaque); procY = absoluto(processo); procAlt = processo.offsetHeight;
+    /* a linha vem do topo da tela (no celular, do começo da lista) e termina no último título */
+    const pt = passos.getBoundingClientRect().top;
+    pontos = etapas.map((l) => { const h = l.firstElementChild; return l.offsetTop + h.offsetTop + h.offsetHeight / 2; });
+    linhaDe = cel ? -6 : $('.processo__palco').getBoundingClientRect().top + cab - pt; linhaAte = pontos[pontos.length - 1];
+    trilho.style.setProperty('--de', linhaDe + 'px'); trilho.style.setProperty('--ate', linhaAte + 'px');
     desenhar();
   }
 
@@ -117,7 +132,8 @@
     aro.style.transform = `translate3d(${cx - r}px,${cy - r}px,0) rotate(${(-atual * passo).toFixed(3)}deg)`;
     textos.forEach((t, i) => {
       const d = i - pos, o = limite(1.35 - Math.abs(d) * 2.9) * limite((chega - 0.72) / 0.28);
-      t.style.opacity = o; t.style.visibility = o ? 'visible' : 'hidden'; t.style.transform = `translate3d(0,${(d * 46).toFixed(1)}px,0)`;
+      t.style.opacity = o; t.style.visibility = o ? 'visible' : 'hidden';
+      [...t.children].forEach((l, k) => { l.style.transform = `translate3d(0,${(d * (40 + k * 45)).toFixed(1)}px,0)`; }); // as linhas chegam uma depois da outra
     });
     const curva = (1 - s) * Math.min(H * 0.2, W * 0.24);     // a borda de cima acompanha a curva da roda
     fundo.style.borderRadius = curva > 0.5 ? `50% 50% 0 0 / ${curva}px ${curva}px 0 0` : '0';
@@ -134,12 +150,10 @@
       destTitulo.style.opacity = limite(1 - g * 2.6);
       const m = limite((g - 0.8) / 0.2); destDados.style.opacity = m; destDados.style.visibility = m ? 'visible' : 'hidden';
     }
-    /* como funciona: cada etapa desenha uma parte da planta */
-    const q = limite((y - procY + H * 0.35) / (procAlt - H * 0.9)) * 4, etapa = Math.min(3, Math.floor(q));
-    etapas.forEach((l, i) => l.classList.toggle('ativo', i === etapa));
-    tracos.forEach((gs, i) => gs.forEach((t) => t.style.setProperty('--d', (1 - limite((q - i) * 1.35)).toFixed(4))));
-    /* contato: o aro gira de leve */
-    if (y > contY - H * 1.2) arco.style.setProperty('--g', ((y - contY) / H * 14).toFixed(2) + 'deg');
+    /* como funciona: a bolinha desce, a linha fica para trás e cada texto aparece quando ela chega nele */
+    const q = procAlt > H * 1.6 ? limite((y - procY + H * 0.45) / (procAlt - H * 0.8)) : limite((y - procY + H * 0.6) / procAlt), bola = entre(linhaDe, linhaAte, q);
+    trilho.style.setProperty('--v', q.toFixed(4)); trilho.style.setProperty('--y', (bola - linhaDe).toFixed(1) + 'px');
+    etapas.forEach((l, i) => { const v = suave(limite((bola - pontos[i] + 28) / 64 + (q === 1 ? 1 : 0))); l.style.opacity = v; l.style.transform = v < 1 ? `translate3d(${((1 - v) * 28).toFixed(1)}px,0,0)` : 'none'; });
     /* sem mouse, o serviço ativo é o que está mais perto do meio da tela */
     if (!comMouse) { let melhor = -1, dist = H * 0.5; linhas.forEach((l, i) => { const c = l.getBoundingClientRect(), d = Math.abs(c.top + c.height / 2 - H * 0.5); if (d < dist) { dist = d; melhor = i; } }); if (melhor >= 0) ativar(melhor); }
 
@@ -180,7 +194,6 @@
     let total = 0; new ResizeObserver(() => { const t = document.body.offsetHeight; if (t !== total) { total = t; medir(); } }).observe(document.body);
     addEventListener('load', medir); document.fonts?.ready.then(medir);
   } else {
-    etapas.forEach((l) => l.classList.add('ativo'));
     const claro = () => cabecalho(scrollY, roda.getBoundingClientRect().top < 40 ? 1 : 0);
     addEventListener('scroll', claro, { passive: true }); claro();
   }
