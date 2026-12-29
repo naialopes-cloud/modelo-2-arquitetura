@@ -104,7 +104,7 @@
     alto = cab + H * (cel ? 0.06 : 0.035);               // topo do card que está no centro
     R = Math.min(H - alto - ch / 2, W * 1.5);               // até a borda de baixo da tela: só metade da roda aparece
     passo = 2 * Math.atan((cw * 0.54) / (R - ch / 2)) * (180 / Math.PI); // cantos de dentro sem encostar
-    giro = Math.round(N * Math.max(360, H * 0.62));
+    giro = Math.round((N - 1) * H * (1 - espia));           // um card por subida da hero: ela começa com um card reto no centro
     raiz.style.setProperty('--giro', giro + 'px');
     for (const c of lista) { c.style.width = cw + 'px'; c.style.height = ch + 'px'; }
     const r = raioAro = R - ch / 2 - Math.max(14, ch * 0.07);          // disco de dentro
