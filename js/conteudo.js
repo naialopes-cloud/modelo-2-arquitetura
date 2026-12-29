@@ -19,9 +19,9 @@ const CONTATO = {
 const DEPOIMENTOS = [];
 // Serviços. "projeto" é a posição na lista de js/projetos.js usada como fundo; "foto" (horizontal) substitui o desenho.
 const SERVICOS = [
-  { nome: 'Projeto arquitetônico', texto: 'Casas, prédios e espaços comerciais, do estudo do terreno aos desenhos da obra.', projeto: 0 },
+  { nome: 'Projeto arquitetônico', texto: 'Casas, prédios e espaços comerciais, do estudo do terreno aos desenhos da obra.', foto: 'assets/fotos/hero.webp', projeto: 0 },
   { nome: 'Interiores', texto: 'Layout, marcenaria, luz e materiais pensados para a rotina de quem usa.', projeto: 1 },
-  { nome: 'Reforma', texto: 'O que manter, o que mudar e em que ordem, antes de quebrar a primeira parede.', projeto: 3 },
-  { nome: 'Paisagismo', texto: 'Jardins, varandas e áreas externas que continuam a casa.', projeto: 7 },
-  { nome: 'Acompanhamento de obra', texto: 'Visitas para conferir se o que está no desenho é o que está sendo feito.', projeto: 5 },
+  { nome: 'Reforma', texto: 'O que manter, o que mudar e em que ordem, antes de quebrar a primeira parede.', projeto: 2 },
+  { nome: 'Paisagismo', texto: 'Jardins, varandas e áreas externas que continuam a casa.', projeto: 4 },
+  { nome: 'Acompanhamento de obra', texto: 'Visitas para conferir se o que está no desenho é o que está sendo feito.', projeto: 6 },
 ];
